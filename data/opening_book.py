@@ -18,12 +18,13 @@ equity, then the move's notation, so the result is deterministic. The vote
 
 It writes two files:
 
-- <LEX>.openings.tsv: the best play of every rack, `rack<TAB>move`, after a
-  header of `# key value` lines. MAGPIE attaches these to a rack info table
-  (`convert openings2rit`), and autoplay plays them on turn 0.
 - <LEX>.pooled.jsonl: one JSON object per rack with every play's pooled
-  statistics, best first. MAGPIE converts it to the full book
-  (`convert pooled2book`), which `rgs` shows on an empty board.
+  statistics, best first. MAGPIE converts it to the opening book
+  (`convert pooled2book`), which `rgs` shows on a game's first move and
+  autoplay's `-book` plays from.
+- <LEX>.openings.tsv: the best play of every rack, `rack<TAB>move`, after a
+  header of `# key value` lines. It is a readable summary for checking the
+  pooling; MAGPIE does not read it.
 
 `validate` checks an openings file on its own.
 
