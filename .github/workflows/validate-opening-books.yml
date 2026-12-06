@@ -1,0 +1,20 @@
+name: Validate Opening Books
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test the opening book tools
+        run: python3 -m unittest discover -s data -p test_opening_book.py -v
+      - name: Validate the openings files
+        run: |
+          shopt -s nullglob
+          for openings in data/books/*.openings.tsv; do
+            python3 -I data/opening_book.py validate "$openings"
+          done
