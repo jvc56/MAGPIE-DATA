@@ -1,0 +1,76 @@
+name: Release data
+
+# Publishes a data release (release/README.md): the data tarball, each data
+# file as its own asset, and manifest.json, which MAGPIE reads. Run it by hand
+# from main once the data and lexica.json are merged.
+#
+# Everything is uploaded to a draft first, manifest.json last, and the release
+# is published as latest only once all of it is there: a run that fails
+# partway leaves a draft, which MAGPIE never sees, and running it again with
+# the same tag finishes it. With immutable releases on, a published release
+# can't change, so a fix is a new tag (data-YYYYMMDD-2).
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "The release's tag: data-YYYYMMDD (data-YYYYMMDD-2 for a second that day)"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-data
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the tag
+        run: |
+          if [[ ! "$TAG" =~ ^data-[0-9]{8}(-[0-9]+)?$ ]]; then
+            echo "::error::$TAG isn't data-YYYYMMDD or data-YYYYMMDD-N"
+            exit 1
+          fi
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "::error::Run it from main"
+            exit 1
+          fi
+          draft=$(gh release view "$TAG" --json isDraft --jq .isDraft 2>/dev/null || true)
+          if [ "$draft" = "false" ]; then
+            echo "::error::$TAG is already published: use another tag"
+            exit 1
+          fi
+
+      - name: Stage the release
+        run: python3 release/make_release.py --tag "$TAG" --out "$RUNNER_TEMP/release"
+
+      - name: Upload it to a draft
+        working-directory: ${{ runner.temp }}/release
+        run: |
+          if ! gh release view "$TAG" > /dev/null 2>&1; then
+            gh release create "$TAG" --draft --title "$TAG" --notes-file notes.md \
+              --target "$GITHUB_SHA"
+          fi
+          gh release upload "$TAG" --clobber "$TAG.tgz" assets/*
+          # Last: a release without it can't be read.
+          gh release upload "$TAG" --clobber manifest.json
+
+      - name: Publish it as latest
+        run: gh release edit "$TAG" --draft=false --latest --notes-file "$RUNNER_TEMP/release/notes.md"
+
+      - name: Check what MAGPIE reads
+        run: |
+          url="https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/manifest.json"
+          tag=$(curl -fsSL "$url" | python3 -c 'import json, sys; print(json.load(sys.stdin)["tag"])')
+          if [ "$tag" != "$TAG" ]; then
+            echo "::error::$url gives $tag, not $TAG"
+            exit 1
+          fi
+          echo "$url gives $TAG"

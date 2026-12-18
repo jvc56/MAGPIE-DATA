@@ -1,0 +1,30 @@
+{
+  "lexica": [
+    {"name": "CSW24", "current": true, "definitions": "CSW24",
+     "book": {"tag": "book-CSW24-20261206", "source": "CSW24.obk.gz",
+              "gzSha256": "289b870c0ce57d461f2ce67287db8691a058b3f9608c70eb526f522b1ca5eb6d",
+              "gzBytes": 663017081,
+              "sha256": "009265ae35d60012bf4b49c956391112b1034dd9234d15044a8ee7cd8916f888",
+              "bytes": 1305489072}},
+    {"name": "NWL23", "current": true, "definitions": "NWL23"},
+    {"name": "WOW24", "current": true, "definitions": "WOW24"},
+    {"name": "FRA20", "current": true},
+    {"name": "DISC2", "current": true},
+    {"name": "RD29", "current": true},
+    {"name": "DSW25", "current": true},
+    {"name": "OSPS49", "current": true},
+    {"name": "CSW07", "current": false},
+    {"name": "CSW12", "current": false},
+    {"name": "CSW15", "current": false},
+    {"name": "CSW21", "current": false},
+    {"name": "NWL20", "current": false},
+    {"name": "OSW1", "current": false},
+    {"name": "OSW2", "current": false},
+    {"name": "OSW3", "current": false},
+    {"name": "OSW4", "current": false},
+    {"name": "OSWI", "current": false},
+    {"name": "TWL06", "current": false},
+    {"name": "TWL14", "current": false},
+    {"name": "TWL98", "current": false}
+  ]
+}
