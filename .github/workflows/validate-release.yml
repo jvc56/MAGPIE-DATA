@@ -1,0 +1,25 @@
+name: Validate release
+
+# Stages a release from the pull request's data, as release-data.yml will,
+# without publishing it: every lexicon has its line in lexica.json, every line
+# its files and definitions, and the manifest is written.
+
+on:
+  pull_request:
+    paths:
+      - 'data/**'
+      - 'defs/**'
+      - 'lexica.json'
+      - 'release/**'
+      - '.github/workflows/release-data.yml'
+      - '.github/workflows/validate-release.yml'
+
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stage a release
+        run: python3 release/make_release.py --tag data-00000000 --out "$RUNNER_TEMP/release"
+      - name: Check the tarball
+        run: tar -tzf "$RUNNER_TEMP/release/data-00000000.tgz" > /dev/null
