@@ -28,6 +28,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
+      # gh runs in the staged release's folder too, which isn't a checkout.
+      GH_REPO: ${{ github.repository }}
       TAG: ${{ inputs.tag }}
     steps:
       - uses: actions/checkout@v4
