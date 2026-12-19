@@ -20,10 +20,11 @@ writes into DIR:
   notes.md          the release's notes
 
 The manifest lists what MAGPIEdx downloads for a lexicon: its word graph,
-its leaves, and its optional tables; its letter distribution and win
-percentages; and the board layout every game needs. Every lexicon with a
-word graph and leaves must have its line in lexica.json, and every line
-there its files, or nothing is written.
+its leaves, its rack value table when it has one (the exact pool shift's),
+and its optional tables; its letter distribution and win percentages; and
+the board layout every game needs. Every lexicon with a word graph and
+leaves must have its line in lexica.json, and every line there its files,
+or nothing is written.
 """
 import argparse
 import gzip
@@ -166,6 +167,11 @@ def lexicon_entry(line, files, described, distributions):
                describe(f"lexica/{name}.klv2", files, described)]
     if None in entries:
         raise SystemExit(f"lexica.json: {name} needs lexica/{name}.kwg and .klv2")
+    # The leaves' rack value table, for the exact pool shift (-poolshift
+    # exact); without it MAGPIE shifts the leaves linearly.
+    rack_values = describe(f"lexica/{name}.rvt", files, described)
+    if rack_values:
+        entries.append(rack_values)
     for table in OPTIONAL_TABLES:
         entry = describe(f"strategy/{table.format(lexicon=name)}", files, described)
         if entry:
