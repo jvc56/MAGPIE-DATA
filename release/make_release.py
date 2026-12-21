@@ -12,7 +12,9 @@ writes into DIR:
                     so the same data gives the same tarball
   assets/           each file of that data as its own asset, its path with
                     "/" replaced by "__" (lexica__CSW24.kwg); links are
-                    copies of what they name
+                    copies of what they name. Files with the same contents
+                    share one asset, the first of them by path: the others'
+                    sources name it, so each is uploaded and downloaded once
   manifest.json     what MAGPIE reads (format 1): the tag, where the assets
                     are, the tarball's and each file's size and SHA-256, and
                     for each lexicon in lexica.json its files, distribution,
@@ -236,13 +238,19 @@ def main():
     assets = out / "assets"
     assets.mkdir(parents=True)
     described = {}
-    for path, source in files.items():
-        target = assets / asset_name(path)
-        shutil.copyfile(source, target)
-        described[path] = {"path": path, "source": asset_name(path),
-                           "sha256": sha256_of(target), "bytes": target.stat().st_size}
+    # The asset holding each contents, by SHA-256.
+    asset_of = {}
+    for path, source in sorted(files.items()):
+        digest = sha256_of(source)
+        if digest not in asset_of:
+            asset_of[digest] = asset_name(path)
+            shutil.copyfile(source, assets / asset_of[digest])
+        described[path] = {"path": path, "source": asset_of[digest],
+                           "sha256": digest, "bytes": source.stat().st_size}
+    shared = len(files) - len(asset_of)
     print(f"{len(files)} files from data/versioned/{version.name}, "
-          f"{sum(entry['bytes'] for entry in described.values()) / 1e6:.0f} MB")
+          f"{sum(entry['bytes'] for entry in described.values()) / 1e6:.0f} MB, "
+          f"in {len(asset_of)} assets ({shared} files share another's)")
 
     tarball = out / f"{args.tag}.tgz"
     write_tarball(files, links, tarball)
