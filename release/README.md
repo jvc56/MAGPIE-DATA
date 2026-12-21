@@ -7,7 +7,7 @@ MAGPIE gets its data from this repository's GitHub releases, tagged
 |---|---|
 | `manifest.json` | everything: the tag, the tarball's and every file's size and SHA-256, and each lexicon's files, distribution, whether it is current, its definitions and its opening book |
 | `data-YYYYMMDD.tgz` | `magpie data fetch`, MAGPIE's `download_data.sh` and CI |
-| each data file, its path with `/` replaced by `__` (`lexica__CSW24.kwg`) | MAGPIEdx, which downloads a lexicon's files one by one, and the web build |
+| each data file, its path with `/` replaced by `__` (`lexica__CSW24.kwg`); files with the same contents share the asset of the first of them by path, which their `source` in the manifest names | MAGPIEdx, which downloads a lexicon's files one by one, and the web build |
 
 MAGPIE reads the latest release's manifest from
 `https://github.com/jvc56/MAGPIE-DATA/releases/latest/download/manifest.json`,
