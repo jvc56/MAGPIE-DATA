@@ -1,0 +1,36 @@
+ZeroBerry's opponent rack belief network and its observer network
+(lexica/*.belief, lexica/*.beliefobs), exported from the trained weights
+at https://huggingface.co/int3/zeroberry (https://github.com/int3/zeroberry).
+
+MIT License
+
+Copyright (c) 2026 Jez Ng
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+Note on GPL-3.0 components:
+The C engine adapter in `csrc/` (`magpie_rl.h`, `magpie_rl.c`) links directly
+against MAGPIE (https://github.com/jvc56/MAGPIE), which is licensed under the
+GNU General Public License v3.0. Accordingly, `csrc/` and any compiled binary
+linking `csrc/` with MAGPIE (e.g., `build/libmagpie_rl.so`) are licensed under
+GPL-3.0-or-later; see `csrc/LICENSE`. Zeroberry's Python source code, neural
+architectures, training/evaluation scripts, documentation, and trained model
+weights are licensed under the MIT License above.
