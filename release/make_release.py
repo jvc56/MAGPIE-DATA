@@ -21,8 +21,9 @@ writes into DIR:
 
 The manifest lists what MAGPIEdx downloads for a lexicon: its word graph,
 its leaves, its rack value table when it has one (the exact pool shift's),
-and its optional tables; its letter distribution and win percentages; and
-the board layout every game needs. Every lexicon with a word graph and
+its belief networks and their license when it has them (-ibelief), and its
+optional tables; its letter distribution and win percentages; and the board
+layout every game needs. Every lexicon with a word graph and
 leaves must have its line in lexica.json, and every line there its files,
 or nothing is written.
 """
@@ -43,6 +44,10 @@ REPOSITORY = "jvc56/MAGPIE-DATA"
 FORMAT = 1
 TAG_PATTERN = re.compile(r"^data-\d{8}(-\d+)?$")
 COMMON = ["layouts/standard15.txt"]
+# ZeroBerry's belief networks, which guess the tiles the opponent kept
+# (MAGPIE's -ibelief): both or neither, and their license with them.
+BELIEF_NETWORKS = ["{lexicon}.belief", "{lexicon}.beliefobs"]
+BELIEF_LICENSE = "lexica/zeroberry-LICENSE.txt"
 OPTIONAL_TABLES = ["{lexicon}.pat", "{lexicon}_inftemp.csv", "{lexicon}_pegadjust.csv"]
 # Folders of a data version that are data; the rest of data/ is tools.
 DATA_FOLDERS = ["layouts", "letterdistributions", "lexica", "strategy"]
@@ -172,6 +177,15 @@ def lexicon_entry(line, files, described, distributions):
     rack_values = describe(f"lexica/{name}.rvt", files, described)
     if rack_values:
         entries.append(rack_values)
+    networks = [describe(f"lexica/{network.format(lexicon=name)}", files, described)
+                for network in BELIEF_NETWORKS]
+    if any(networks):
+        if None in networks:
+            raise SystemExit(f"{name} needs both lexica/{name}.belief and .beliefobs")
+        license_entry = describe(BELIEF_LICENSE, files, described)
+        if license_entry is None:
+            raise SystemExit(f"{name}'s belief networks need {BELIEF_LICENSE}")
+        entries.extend(networks + [license_entry])
     for table in OPTIONAL_TABLES:
         entry = describe(f"strategy/{table.format(lexicon=name)}", files, described)
         if entry:

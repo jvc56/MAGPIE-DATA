@@ -25,6 +25,10 @@ manifest.
 Definitions (`defs/`) stay out of releases: MAGPIEdx downloads them from
 main.
 
+A lexicon with belief networks (`lexica/<LEXICON>.belief` and
+`.beliefobs`, for MAGPIE's `-ibelief`) has them and their license in its
+files; see `belief/README.md` for where they come from.
+
 ## Publishing a new edition
 
 1. Add its files under `data/` (`lexica/CSW27.kwg`, `.klv2`, and its
