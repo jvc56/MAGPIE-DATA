@@ -18,6 +18,8 @@
     {"name": "CSW15", "current": false},
     {"name": "CSW21", "current": false},
     {"name": "NWL20", "current": false},
+    {"name": "OSPD1", "current": false},
+    {"name": "OSPD2", "current": false},
     {"name": "OSW1", "current": false},
     {"name": "OSW2", "current": false},
     {"name": "OSW3", "current": false},
