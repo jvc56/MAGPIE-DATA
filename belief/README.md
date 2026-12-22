@@ -7,13 +7,18 @@ uses to guess the tiles the opponent kept after their move. They are
 Jez Ng; `data/lexica/zeroberry-LICENSE.txt`, which the release lists with
 them), converted to the flat format MAGPIE's C port reads.
 
-Only NWL23 has them. They come from ZeroBerry's
+They were trained on NWL23, and come from ZeroBerry's
 [v1.0 release](https://huggingface.co/int3/zeroberry):
 
 | File | From | Checkpoint SHA-256 | File SHA-256 |
 |---|---|---|---|
 | `NWL23.belief` | `zeroberry-belief-3.8m.pt` | `e92d2bec…7effd3` | `1813a451…62c68` |
 | `NWL23.beliefobs` | `zeroberry-belief-observer-q-1.8m.pt` | `c919e64b…339f60` | `0670bf61…636a4` |
+
+Every other English lexicon uses them too, for now: its `.belief` and
+`.beliefobs` are links to NWL23's. The networks have no word list of their own.
+MAGPIE gives them the moves of the game's lexicon to read. A lexicon that gets
+networks trained on its own games replaces its two links with files.
 
 To make them again (PyTorch and NumPy):
 
