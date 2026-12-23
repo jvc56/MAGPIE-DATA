@@ -23,6 +23,11 @@
     {"name": "OSW3", "current": false},
     {"name": "OSW4", "current": false},
     {"name": "OSWI", "current": false},
+    {"name": "SOWPODS91", "current": false},
+    {"name": "SOWPODS93", "current": false},
+    {"name": "SOWPODS95", "current": false},
+    {"name": "SOWPODS97", "current": false},
+    {"name": "SOWPODS99", "current": false},
     {"name": "TWL06", "current": false},
     {"name": "TWL14", "current": false},
     {"name": "TWL98", "current": false}

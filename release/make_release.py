@@ -58,7 +58,7 @@ DATA_FOLDERS = ["layouts", "letterdistributions", "lexica", "strategy"]
 # (ld_get_default_name_from_lexicon_name in MAGPIE's
 # src/ent/letter_distribution.h). A new prefix needs a new MAGPIE.
 DISTRIBUTION_PREFIXES = [
-    ("english", ["CSW", "NWL", "OSPD", "OSW", "TWL", "WOW", "America", "CEL"]),
+    ("english", ["CSW", "NWL", "OSPD", "OSW", "SOWPODS", "TWL", "WOW", "America", "CEL"]),
     ("german", ["RD"]),
     ("norwegian", ["NSF"]),
     ("catalan", ["DISC"]),
