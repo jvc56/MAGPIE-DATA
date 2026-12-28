@@ -174,6 +174,10 @@ def lexicon_entry(line, files, described, distributions):
                describe(f"lexica/{name}.klv2", files, described)]
     if None in entries:
         raise SystemExit(f"lexica.json: {name} needs lexica/{name}.kwg and .klv2")
+    # Keep a lexicon's attribution with its graph on per-file downloads.
+    notice = describe(f"lexica/{name}-LICENSE.txt", files, described)
+    if notice:
+        entries.append(notice)
     # The leaves' rack value table, for the exact pool shift (-poolshift
     # exact); without it MAGPIE shifts the leaves linearly.
     rack_values = describe(f"lexica/{name}.rvt", files, described)

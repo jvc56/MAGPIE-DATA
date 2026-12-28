@@ -1,0 +1,13 @@
+Diccionari Informatitzat de l'Scrabble en Català (DISC), version 2.18.25
+Copyright 2012–2025 Joan Montané
+https://diccionari.totescrable.cat/
+Source: https://diccionari.totescrable.cat/versio/DISC2-LP.zip
+SHA-256 of DISC2/DISC2-LP.txt:
+c4be44ff1082bdf797273f2f67fe65bcb26d352e0a181f4ec0d562d4aa024a40
+
+The source offers GPLv3 or CC BY-SA 3.0. This adaptation, DISC2.kwg, is
+distributed under Creative Commons Attribution-ShareAlike 3.0.
+https://creativecommons.org/licenses/by-sa/3.0/
+
+MAGPIE-DATA encoded NY, QU and L·L as single Catalan tiles and compiled
+the 584,095 entries into a binary word graph. No entries were changed.
