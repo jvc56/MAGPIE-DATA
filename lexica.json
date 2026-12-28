@@ -8,6 +8,7 @@
               "bytes": 1305489072}},
     {"name": "NWL23", "current": true, "definitions": "NWL23"},
     {"name": "WOW24", "current": true, "definitions": "WOW24"},
+    {"name": "CEL", "current": true},
     {"name": "FRA24", "current": true},
     {"name": "DISC2", "current": true},
     {"name": "RD29", "current": true},
